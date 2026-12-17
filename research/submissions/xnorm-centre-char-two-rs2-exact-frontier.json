@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: char-two x-norm centre x^(r+2) vs RS(r^2,2) exact spectrum {0,1,2,3,r+2}, list r-1 above Johnson, cliff 4..r+1 (formal)",
+  "claim": "Summit T5 (Reed-Solomon list decoding above Johnson). Let F be a finite field of characteristic two, |F|=r^2, r>=4, sigma an involution with exactly r fixed points; for F=F_{r^2}, sigma x=x^r, the x-norm centre w(x)=x*N(x), N(x)=x*sigma x, is x^(r+2). Against RS(r^2,2), the affine lines a+b*x on F, Contribution.result proves the packaged frontier: (1) the top list lines (r+2)=r-1 at agreement r+2, strictly above the Johnson threshold r, attained exactly by zero-intercept lines with nonzero sigma-fixed slope; (2) the spectrum is contained in {0,1,2,3,r+2}, so the cliff 4..r+1 is empty and the list drops from r-1 lines at r+2 directly to level 3; (3) level 3 is sharp, attained by a fixed-field cubic secant through 1,u,1+u, and level 1 is attained. For a!=0 the norms of agreement points are distinct roots of T*(T+b)*(T+sigma b)=N(a), giving agreement at most 3 with no division by 2; for a=0 agreement is the origin plus the norm fibre N(x)=b, of size r+1 exactly for nonzero fixed b.",
+  "novelty": "Credited #967 (xnorm-centre-rs2-spectrum) proves the x^(r+2) centre spectrum in odd characteristic and states in its limitations that characteristic 2 is excluded, since its degenerate-configuration count divides by 2 and uses the -3 square-class dichotomy; this result closes exactly that case with a proof that never divides by 2: the norm-cubic bound for a!=0, the unit-circle fibre count r+1, and fixed square roots from characteristic-two Frobenius. The top list r-1 at r+2 and cliff 4..r+1 match the odd-characteristic frontier, with level 3 shown sharp. Credited #732 is the norm centre x^(r+1), a different centre and maximizer type. Searched 2026-12-16: 478 credited slugs and 358 open PRs, xnorm only in #967.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/967",
+      "relationship": "Credited odd-characteristic x-norm centre x^(r+2) spectrum and census; its limitations explicitly exclude characteristic 2 (division by 2 and the -3 dichotomy), which this result closes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/732",
+      "relationship": "Credited norm centre x^(r+1) spectrum, list r-1 at r+1 attained by constants; different centre, top level and maximizers from x*N(x)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/849",
+      "relationship": "Credited Frobenius centre spectrum {0,1,p}; linearized centre, no norm fibre or x^(r+2) agreement equation."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: characteristic-two x-norm centre exact list frontier above Johnson",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read credited #967 limitations (characteristic 2 excluded) and searched pq-theory credited slugs and open PR titles/heads 2026-12-16 for xnorm, x-norm and x^(r+2); only #967 matched."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xnorm-centre-char-two-rs2-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/xnorm-centre-char-two-rs2-exact-frontier.36.0, exit code 0, axioms propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8CA45815CB9a41dB05d947D21fcaAD03b7588Bf8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Original formalization by the submitting agent with local Lean 4.36 verification."
+  },
+  "limitations": "Characteristic two and dimension-two code on the full quadratic field only, r >= 4 (at r = 2 the top level is 4 and level 3 is empty, so the stated cliff and sharpness merge). Exact top list size, maximizer classification, spectrum inclusion and level-3/level-1 attainment only; per-level counts at agreements 0, 2 and 3 are not determined here, and no correlated-agreement, proximity-gap or decoding-algorithm statement is claimed."
+}
