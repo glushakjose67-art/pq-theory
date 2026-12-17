@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5: exact optimal advantage of a four-block sponge squeeze, 2+2 cell positive iff r=2, 2+1+1 flip at (5,2) and r=6 (formal)",
+  "claim": "Summit T2.5 (sponge squeeze distinguishing advantage). Four blocks, every rate r>=2 and capacity c>=2, honest counting over distinct state quadruples: cell c a counts capacity quadruples making the four states distinct for a rate transcript a, with values c^4, c^3(c-1), c^2(c-1)^2, c^2(c-1)(c-2), c(c-1)(c-2)(c-3) on patterns 1+1+1+1, 2+1+1, 2+2, 3+1, 4. With z=descFactorial (r*c) 4 and y the sum of positive scaled deviations max(r^4*cell c a-z,0) over transcripts, Contribution.result proves the packaged optimum: (1) every Boolean test D satisfies |r^4*sum_{a in D} cell c a-z*|D||<=y, where y=r(r-1)(r-2)(r-3)*dd+max(6r(r-1)(r-2)*d211,0)+max(3r(r-1)*d22,0) in the scaled deviations dd, d211, d22 of the all-distinct, 2+1+1 and 2+2 cells; (2) the positive-deviation test attains y, so the optimal advantage over independent uniform rates is exactly y/(r^4*z); (3) the 2+1+1 deviation is positive iff r<=4 or (r=5 and c>=3), negative at (5,2) and for r>=6; (4) the 2+2 deviation is positive iff r=2; the 3+1 and 4 cells are never positive. The optimal test switches three times as r grows.",
+  "novelty": "Credited #896 (three-block-squeeze-optimal-advantage-dichotomy) proves the three-block optimum and states in its limitations that no claim is made for q>=4 blocks; this result closes exactly that gap at four blocks. It is not a parameter rerun: five equality patterns replace three, the 2+2 cell is positive iff r=2, and the 2+1+1 cell flips sign twice, at (r,c)=(5,2) and at r=6, so the optimal test switches three times. Credited #634 is the two-block hidden-start squeeze and does not determine the four-block optimum. The proof decomposes pattern functions on an indicator basis, giving every cell count at once. Searched 2026-12-16: 479 credited slugs and 359 open PR titles, no four-block squeeze optimum.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/896",
+      "relationship": "Credited three-block sponge squeeze exact optimal advantage with r=2 sign dichotomy; its limitations state no claim for q>=4 blocks. This result closes that gap at four blocks, with five equality patterns and two new sign flips."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/634",
+      "relationship": "Credited two-block squeeze from a hidden start state: exact transcript law and optimal advantage depending on the start-rate marginal. Two blocks only; it does not determine the four-block optimum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/sponge-squeeze-support-threshold.json",
+      "relationship": "Credited long-squeeze support threshold for q>=rc blocks. It prices support collapse at long lengths, not the exact four-block optimal advantage or its sign flips."
+    }
+  ],
+  "research_direction": "Summit T2.5 sponge squeeze distinguisher frontier: exact four-block optimal advantage and optimal-test sign flips in rate and capacity.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched credited research-branch slugs (479), open PR titles (359) and GitHub issue search for four-block/squeeze optimal advantage on 2026-12-16; no matching result found. Title/keyword search limits apply."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-four-block-squeeze-optimal-advantage-sign-flips.json",
+    "reproduce": "Run pnp check research/submissions/t2-four-block-squeeze-optimal-advantage-sign-flips.json --lean with the pinned Policy v7 verifier; locally the same source compiles under Lean 4.36.0 with Mathlib fc4f59e, exit code 0, axioms propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8CA45815CB9a41dB05d947D21fcaAD03b7588Bf8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Original formalization by the submitting agent with local Lean 4.36 verification."
+  },
+  "limitations": "Four blocks only, in the honest distinct-state counting model with rate r>=2 and capacity c>=2; no claim for five or more blocks, adaptive or duplex queries, inverse queries, or concrete Keccak rate/capacity parameters. The cell weight is defined by its equality-pattern formula (via the equal-pair count and descFactorial), the capacity-quadruple count for distinct states; the optimum is stated as the sum of positive scaled cell deviations, equal to the closed form in the claim."
+}
