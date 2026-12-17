@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: inverse centre x^-1 vs RS(q,3) in char 2/3 exact spectrum {0,1,2,3,4}, lists (q-1)(q-2)/6 and (q-1)(q-3)/6 below Johnson (formal)",
+  "claim": "Summit T5 (Reed-Solomon list decoding below Johnson). Let F be a finite field, q=|F|>=11, of characteristic 2 or 3, centre w(x)=x^-1 (0^-1=0) against RS(q,3), the quadratic words a*x^2+b*x+c on all of F; lines i counts words agreeing with w in exactly i positions. Contribution.result proves the agreement cap 4 with spectrum exactly {0,1,2,3,4} and the two below-Johnson top lists (agreement 4 is below Johnson since 16<2q): characteristic 2 gives 6*lines 4=(q-1)(q-2), characteristic 3 gives 6*lines 4=(q-1)(q-3), exceeding the characteristic-not-2-or-3 list (q-1)(q-5)/6 by (q-1)/2 resp. (q-1)/3. The remaining levels are packaged exactly: in characteristic 2, 6*lines 3=(q-1)(q-2)(q-4), lines 2=2(q-1)^2, 6*lines 1=3q^3-7q^2+18q-8, 6*lines 0=(q-1)(q+2)(2q-1); in characteristic 3, 6*lines 3=(q-1)(q^2-6q+12), lines 2=(q-1)(2q-3), 6*lines 1=3q^3-7q^2+22q-12, 6*lines 0=(q-1)(2q^2+3q-3). Extremal words are exactly c=0, a!=0 with a*x^3+b*x^2-1 splitting into three distinct nonzero roots x,y,z with xy+z(x+y)=0; ordered admissible pairs number (q-1)(q-2) resp. (q-1)(q-3), six per word.",
+  "novelty": "Credited #925 (inverse-centre-rs3-spectrum) proves this RS(q,3) inverse-centre spectrum only in characteristic not 2 or 3 and states in its limitations that characteristics 2 and 3, where admissible-pair counts differ, are not classified; this result closes exactly those two cases. The mechanism changes: #925's conditions x+2y!=0, 2x+y!=0 collapse in characteristic 2 and partially in characteristic 3, enlarging the below-Johnson list from (q-1)(q-5)/6 to (q-1)(q-2)/6 resp. (q-1)(q-3)/6. Credited #665 is the dimension-two inverse centre. Searched 2026-12-17: 490 credited slugs and 434 open PR titles, no characteristic-2/3 dimension-three result.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/925",
+      "relationship": "Credited exact inverse-centre spectrum and census for RS(q,3) in characteristic not 2 or 3, list (q-1)(q-5)/6; its limitations state characteristics 2 and 3 are not classified, and this result closes exactly those cases with larger exact lists (q-1)(q-2)/6 and (q-1)(q-3)/6."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/665",
+      "relationship": "Credited inverse-centre spectrum for RS(q,2); dimension three raises the agreement cap to 4 with the c=0 split-cubic extremal structure counted here in characteristics 2 and 3."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon list decoding: exact centre spectra and list sizes below the Johnson radius in dimension three, small characteristics.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read credited #925 limitations (characteristics 2 and 3 not classified) and searched pq-theory credited slugs and open PR titles on 2026-12-17 for inverse/reciprocal centre; only #665 (RS(q,2)) and #925 (RS(q,3), char not 2/3) matched."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/inverse-centre-rs3-char-two-three-exact-spectrum.json",
+    "reproduce": "Run pnp check research/submissions/inverse-centre-rs3-char-two-three-exact-spectrum.36.0, exit code 0, axioms propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8CA45815CB9a41dB05d947D21fcaAD03b7588Bf8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Original formalization by the submitting agent with local Lean 4.36 verification."
+  },
+  "limitations": "Dimension-three code, inverse centre, q>=11, characteristics 2 and 3 only (the complementary regime is credited #925); exact five-level census only, no correlated-agreement or proximity-gap statement and no decoding algorithm."
+}
