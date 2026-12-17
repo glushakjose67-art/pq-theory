@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 exact frontier: punctured cubic centre x^3 vs RS(q-1,2) in char 2/3, lists (q-1)(q-2)/6, (q-2)(q-4)/6, (q-1)(q-3)/6, agreement-2 gap (formal)",
+  "claim": "Summit T5 (Reed-Solomon list decoding on a punctured domain). Let F be a finite field with q>=11 elements, u in F, and consider the cubic centre x^3 against the dimension-two lines m*x+b on the punctured domain F\\{u} of length q-1; lines u i counts lines agreeing in exactly i positions. Contribution.result proves every line agrees in at most 3 positions, so agreement 3 is the top level, below the Johnson threshold sqrt(q-1) for q>10, and determines the top two levels exactly in characteristics 2 and 3: (1) characteristic 2, u=0: 6*lines u 3=(q-1)(q-2) and lines u 2=0, an empty level directly below the top list (q-1)(q-2)/6; (2) characteristic 2, u!=0: 6*lines u 3=(q-2)(q-4) and 2*lines u 2=3q-6, so puncturing away from zero shrinks the top list by exactly (q-2)/2 and fills level 2; (3) characteristic 3, every u: 6*lines u 3=(q-1)(q-3) and 2*lines u 2=q-1, puncture-location independent. Agreement-three lines are exactly those through distinct root triples x+y+z=0 in the punctured domain: the triple count gives the list size and the pair count fixes level 2.",
+  "novelty": "Credited #663 (t5-rs-punctured-cubic-centre-spectrum-dichotomy) proves the punctured cubic spectrum only in characteristic not 2 or 3, as its limitations state; this result closes exactly the two excluded characteristics at the frontier levels. The mechanisms are new: in characteristic 2 a zero puncture empties agreement 2 (a two-root line forces the third root x+y, still in the domain), a nonzero puncture removes exactly the root triples through u and through 0, and in characteristic 3 the condition x+y+z=0 makes the count puncture-location independent. Credited #628 is the full-domain cubic spectrum, with no punctured list sizes. Searched 2026-12-16: 481 credited slugs and open PR titles, no characteristic-2/3 punctured cubic frontier.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/663",
+      "relationship": "Credited punctured cubic-centre spectrum for RS(q-1,2) in characteristic not 2 or 3; its limitations state that restriction, and this result closes exactly characteristics 2 and 3 at the agreement-3/2 frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/628",
+      "relationship": "Credited full-domain cubic centre x^3 spectrum in every characteristic; it does not count lines on a punctured domain, where the top list and level 2 change as proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1114",
+      "relationship": "Credited punctured quartic-centre spectrum on F*; different centre x^4, top level 4 and squareness regimes, no cubic characteristic-2/3 punctured list."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon list decoding: exact agreement-three list frontier for the punctured cubic centre in characteristics 2 and 3.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read credited #663 limitations (characteristic not 2 or 3) and searched pq-theory credited slugs and open PR titles on 2026-12-16 for punctured cubic and cubic centre; only #663 and the GF(17) floor #1511 matched punctured cubic."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-punctured-cubic-centre-char-two-three-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t5-punctured-cubic-centre-char-two-three-exact-frontier.36.0, exit code 0, axioms propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8CA45815CB9a41dB05d947D21fcaAD03b7588Bf8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Original formalization by the submitting agent with local Lean 4.36 verification."
+  },
+  "limitations": "Dimension-two code, cubic centre and one puncture only, q>=11, characteristics 2 and 3 only (the complementary regime is credited #663); exact top-two levels (agreements 3 and 2) and the agr<=3 cliff only, no full spectrum census at levels 0/1, no correlated-agreement or proximity-gap statement and no decoding algorithm."
+}
